@@ -221,3 +221,4 @@ This project is released under version 2.0 of the [Apache License](https://www.a
 ## Acknowledgments
 
 This project is based on the Spring Identity Provisioning sample application and extends it with SCIM v2.0 compliance features.
+
