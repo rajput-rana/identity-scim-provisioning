@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'managers')}">
+
+<body>
+
+  <h2 th:text="#{managerInformation}">Manager Information</h2>
+
+  <div th:if="${message}" class="alert alert-success" id="success-message">
+    <span th:text="${message}"></span>
+  </div>
+
+  <div th:if="${error}" class="alert alert-danger" id="error-message">
+    <span th:text="${error}"></span>
+  </div>
+
+  <table class="table table-striped" th:object="${manager}">
+    <tr>
+      <th th:text="#{name}">Name</th>
+      <td><b th:text="*{firstName + ' ' + lastName}"></b></td>
+    </tr>
+    <tr>
+      <th th:text="#{address}">Address</th>
+      <td th:text="*{address}"></td>
+    </tr>
+    <tr>
+      <th th:text="#{city}">City</th>
+      <td th:text="*{city}"></td>
+    </tr>
+    <tr>
+      <th th:text="#{telephone}">Telephone</th>
+      <td th:text="*{telephone}"></td>
+    </tr>
+  </table>
+
+  <a th:href="@{__${manager.id}__/edit}" class="btn btn-primary" th:text="#{editManager}">Edit
+    Manager</a>
+  <a th:href="@{__${manager.id}__/users/new}" class="btn btn-primary" th:text="#{addNewUser}">Add
+    New User</a>
+
+  <br />
+  <br />
+  <br />
+  <h2 th:text="#{usersAndProvisioningJobs}">Users and Provisioning Jobs</h2>
+
+  <table class="table table-striped">
+
+    <tr th:each="user : ${manager.users}">
+      <td valign="top">
+        <dl class="dl-horizontal">
+          <dt th:text="#{name}">Name</dt>
+          <dd th:text="${user.name}"></dd>
+          <dt th:text="#{birthDate}">Birth Date</dt>
+          <dd th:text="${#temporals.format(user.birthDate, 'yyyy-MM-dd')}"></dd>
+          <dt th:text="#{type}">Type</dt>
+          <dd th:text="${user.type}"></dd>
+        </dl>
+      </td>
+      <td valign="top">
+        <table class="table-condensed">
+          <thead>
+            <tr>
+              <th th:text="#{provisioningJobDate}">Provisioning Job Date</th>
+              <th th:text="#{description}">Description</th>
+            </tr>
+          </thead>
+          <tr th:each="provisioningJob : ${user.provisioningJobs}">
+            <td th:text="${#temporals.format(provisioningJob.date, 'yyyy-MM-dd')}"></td>
+            <td th:text="${provisioningJob?.description}"></td>
+          </tr>
+          <tr>
+            <td><a th:href="@{__${manager.id}__/users/__${user.id}__/edit}" th:text="#{editUser}">Edit User</a></td>
+            <td><a th:href="@{__${manager.id}__/users/__${user.id}__/provisioningJobs/new}" th:text="#{addProvisioningJob}">Add Provisioning Job</a></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+  </table>
+  <script>
+    // Function to hide the success and error messages after 3 seconds
+    function hideMessages() {
+      setTimeout(function () {
+        document.getElementById("success-message").style.display = "none";
+        document.getElementById("error-message").style.display = "none";
+      }, 3000); // 3000 milliseconds (3 seconds)
+    }
+
+    // Call the function to hide messages
+    hideMessages();
+  </script>
+
+</body>
+
+
+</html>

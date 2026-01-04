@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:9.5
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+      - MYSQL_USER=identity_provisioning
+      - MYSQL_PASSWORD=identity_provisioning
+      - MYSQL_DATABASE=identity_provisioning
+    volumes:
+      - "./conf.d:/etc/mysql/conf.d:ro"
+  postgres:
+    image: postgres:18.1
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=identity_provisioning
+      - POSTGRES_USER=identity_provisioning
+      - POSTGRES_DB=identity_provisioning

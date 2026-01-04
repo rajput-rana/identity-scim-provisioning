@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'managers')}">
+
+<body>
+
+  <h2 th:text="#{manager}">Manager</h2>
+  <form th:object="${manager}" class="form-horizontal" id="add-manager-form" method="post">
+    <div class="form-group has-feedback">
+      <input th:replace="~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}" />
+      <input th:replace="~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}" />
+      <input th:replace="~{fragments/inputField :: input (#{address}, 'address', 'text')}" />
+      <input th:replace="~{fragments/inputField :: input (#{city}, 'city', 'text')}" />
+      <input th:replace="~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}" />
+    </div>
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <button th:with="text=${manager['new']} ? #{addManager} : #{updateManager}" class="btn btn-primary" type="submit"
+          th:text="${text}">Add Manager</button>
+      </div>
+    </div>
+  </form>
+</body>
+
+</html>

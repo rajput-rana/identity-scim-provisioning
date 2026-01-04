@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'managers')}">
+
+<body>
+
+  <h2>
+    <th:block th:if="${provisioningJob['new']}" th:text="#{new}">New </th:block>
+    Provisioning Job
+  </h2>
+
+  <b th:text="#{user}">User</b>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th th:text="#{name}">Name</th>
+        <th th:text="#{birthDate}">Birth Date</th>
+        <th th:text="#{type}">Type</th>
+        <th th:text="#{manager}">Manager</th>
+      </tr>
+    </thead>
+    <tr>
+      <td th:text="${user.name}"></td>
+      <td th:text="${#temporals.format(user.birthDate, 'yyyy-MM-dd')}"></td>
+      <td th:text="${user.type}"></td>
+      <td th:text="${manager?.firstName + ' ' + manager?.lastName}"></td>
+    </tr>
+  </table>
+
+  <form th:object="${provisioningJob}" class="form-horizontal" method="post">
+    <div class="form-group has-feedback">
+      <input th:replace="~{fragments/inputField :: input ('Date', 'date', 'date')}" />
+      <input th:replace="~{fragments/inputField :: input ('Description', 'description', 'text')}" />
+    </div>
+
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <input type="hidden" name="userId" th:value="${user.id}" />
+        <button class="btn btn-primary" type="submit" th:text="#{addProvisioningJob}">Add Provisioning Job</button>
+      </div>
+    </div>
+  </form>
+
+  <br />
+  <b th:text="#{previousProvisioningJobs}">Previous Provisioning Jobs</b>
+  <table class="table table-striped">
+    <tr>
+      <th th:text="#{date}">Date</th>
+      <th th:text="#{description}">Description</th>
+    </tr>
+    <tr th:if="${!provisioningJob['new']}" th:each="provisioningJob : ${user.provisioningJobs}">
+      <td th:text="${#temporals.format(provisioningJob.date, 'yyyy-MM-dd')}"></td>
+      <td th:text=" ${provisioningJob.description}"></td>
+    </tr>
+  </table>
+
+</body>
+
+</html>

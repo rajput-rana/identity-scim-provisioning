@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'managers')}">
+
+<body>
+
+  <h2 th:text="#{findManagers}">Find Managers</h2>
+
+  <form th:object="${manager}" th:action="@{/managers}" method="get" class="form-horizontal" id="search-manager-form">
+    <div class="form-group">
+      <div class="control-group" id="lastNameGroup">
+        <label class="col-sm-2 control-label" th:text="#{lastName}">Last name </label>
+        <div class="col-sm-10">
+          <input class="form-control" th:field="*{lastName}" size="30" maxlength="80" />
+          <span class="help-inline">
+            <div th:if="${#fields.hasAnyErrors()}">
+              <p th:each="err : ${#fields.allErrors()}" th:text="${err}">Error</p>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <button type="submit" class="btn btn-primary" th:text="#{findManager}">Find Manager</button>
+      </div>
+    </div>
+
+    <a class="btn btn-primary" th:href="@{/managers/new}" th:text="#{addManager}">Add Manager</a>
+
+  </form>
+
+</body>
+
+</html>
